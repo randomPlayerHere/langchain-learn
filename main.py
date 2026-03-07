@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_ollama import ChatOllama
 load_dotenv()
 
 def main():
@@ -26,7 +27,8 @@ def main():
         template=summary_template,
         input_variables=["information"]
     )
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.3)
+    # llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.3)
+    llm = ChatOllama(model="gemma3:270m", temperature=0.3)
     chain = summary_prompt | llm
     response = chain.invoke(input={"information": information})
     print(response.content)
