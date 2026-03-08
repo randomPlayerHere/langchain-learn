@@ -33,11 +33,11 @@ class Source(BaseModel):
 class AgentResponse(BaseModel):
     """Schema for agent's response with the answer and the sources"""
     answer: str = Field(description="The answer to the user's query")
-    sources: list[Source] = Field(description="List of sources used to generate the answer")
+    sources: list[Source] = Field(default_factory=list, description="List of sources used to generate the answer")
 
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.7)
 tools = [TavilySearch()]
-agent = create_agent(model=model, tools=tools)
+agent = create_agent(model=model, tools=tools, response_format=AgentResponse)
 
 
 def main():
